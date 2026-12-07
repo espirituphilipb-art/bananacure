@@ -5,13 +5,17 @@ function DroneStatus({ drone }) {
   return (
     <div className="drone-status-card">
       <div className="status-header">
-        <h4>Drone Telemetry</h4>
+        <div>
+          <h4>Drone Telemetry</h4>
+          <p className="status-subtext">{drone?.status || "Active Mission"}</p>
+        </div>
         <div
           className={`connection-badge ${
             isAlert ? "alert" : isStandby ? "standby" : "connected"
           }`}
         >
-          <span className="pulse-dot"></span> {drone?.status || "Connected"}
+          <span className="pulse-dot"></span>
+          <span>{drone?.status || "Connected"}</span>
         </div>
       </div>
 
@@ -26,11 +30,15 @@ function DroneStatus({ drone }) {
         </div>
         <div className="telemetry-item">
           <span className="item-label">GPS Lock</span>
-          <span className="item-value success">{drone?.gpsLock || "True"}</span>
+          <span className="item-value success">
+            {drone?.gpsLock || "True (14 Satellites)"}
+          </span>
         </div>
         <div className="telemetry-item">
           <span className="item-label">Flight Mode</span>
-          <span className="item-value">{drone?.flightMode || "Auto-Waypoint"}</span>
+          <span className="item-value">
+            {drone?.flightMode || "Auto-Waypoint"}
+          </span>
         </div>
       </div>
     </div>

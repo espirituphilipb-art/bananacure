@@ -9,14 +9,18 @@ import "./App.css";
 
 function App() {
   const location = useLocation();
-  // Hide fixed top header & floating bottom sidebar dock on the login page
-  const isLoginPage = location.pathname === "/login" || location.pathname === "/";
+  const isLoginPage =
+    location.pathname === "/login" || location.pathname === "/";
 
   return (
     <div className="app-container">
       {!isLoginPage && <Header />}
 
-      <main className={!isLoginPage ? "app-content-with-header" : "app-login-wrapper"}>
+      <main
+        className={
+          !isLoginPage ? "app-content-with-header" : "app-login-wrapper"
+        }
+      >
         <Routes>
           <Route path="/" element={<Login />} />
           <Route path="/login" element={<Login />} />

@@ -65,10 +65,14 @@ function Dashboard() {
   return (
     <div className="dashboard-outer-frame">
       <div className="dashboard-card-wrapper">
-        
-        {/* Page Title & Device Dropdown */}
+
+        {/* Gradient Hero Header matching Login Banner */}
         <div className="page-header">
+          <div className="banner-glow-1" aria-hidden="true"></div>
+          <div className="banner-glow-2" aria-hidden="true"></div>
+
           <div className="page-title-group">
+            <span className="dashboard-badge">🍌 Bananacure Telemetry</span>
             <h2>Precision Monitoring Center</h2>
             <p>Real-Time Coordinate Integration for Precision Pesticide Application</p>
           </div>

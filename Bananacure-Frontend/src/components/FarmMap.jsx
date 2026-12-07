@@ -15,27 +15,25 @@ function FarmMap({ activeDrone }) {
 
   const dronePosition = activeDrone?.coords || [8.4842, 124.6212];
   const droneName = activeDrone?.name || "BananaBot Bravo";
-  const battery = activeDrone?.battery || 68;
-  const tank = activeDrone?.tankCapacity || 55;
+  const battery = activeDrone?.battery ?? 68;
 
   const diseaseAreas = [
     {
       id: 1,
       name: "TR4 Infection",
       position: [8.4848, 124.622],
-      color: "#e53935",
+      color: "#ef4444",
       radius: 25,
     },
     {
       id: 2,
       name: "Black Sigatoka",
       position: [8.4835, 124.6203],
-      color: "#f4b400",
+      color: "#eab308",
       radius: 20,
     },
   ];
 
-  // Reusable Map Component
   const RenderMapContent = () => (
     <MapContainer
       center={dronePosition}
@@ -56,7 +54,7 @@ function FarmMap({ activeDrone }) {
             <br />
             Location: {activeDrone?.location || "Carmen, CDO"}
             <br />
-            Battery: {battery}% | Tank: {tank}%
+            Battery: {battery}%
           </div>
         </Popup>
         <Tooltip permanent direction="top" className="drone-tooltip">
@@ -94,7 +92,15 @@ function FarmMap({ activeDrone }) {
             <h3>Farm Monitoring Map</h3>
             <p>Click map to expand full view</p>
           </div>
-          <button className="expand-btn" aria-label="Expand Map">
+          <button
+            type="button"
+            className="expand-btn"
+            aria-label="Expand Map"
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsModalOpen(true);
+            }}
+          >
             <FaExpand />
           </button>
         </div>
@@ -122,7 +128,7 @@ function FarmMap({ activeDrone }) {
         <div className="map-modal-backdrop" onClick={() => setIsModalOpen(false)}>
           <div
             className="map-modal-content"
-            onClick={(e) => e.stopPropagation()} // Prevents inner click from closing
+            onClick={(e) => e.stopPropagation()}
           >
             <div className="modal-header">
               <div>
@@ -130,7 +136,9 @@ function FarmMap({ activeDrone }) {
                 <p>Live GPS Monitoring & Targeted Spray Zones</p>
               </div>
               <button
+                type="button"
                 className="close-modal-btn"
+                aria-label="Close Map Modal"
                 onClick={() => setIsModalOpen(false)}
               >
                 <FaTimes />

@@ -22,8 +22,7 @@ function Sidebar() {
 
   return (
     <div className="dock-container">
-      <nav className="bottom-dock">
-        {/* Navigation Items */}
+      <nav className="bottom-dock" aria-label="Primary Navigation">
         <div className="dock-nav">
           <NavLink
             to="/dashboard"
@@ -56,10 +55,8 @@ function Sidebar() {
           </NavLink>
         </div>
 
-        {/* Divider */}
         <div className="dock-divider"></div>
 
-        {/* Profile Info */}
         <div className="dock-user">
           <div className="dock-avatar">BC</div>
           <div className="dock-user-info">
@@ -68,7 +65,6 @@ function Sidebar() {
           </div>
         </div>
 
-        {/* Logout Button */}
         <button onClick={handleLogout} className="dock-logout-btn" type="button">
           <FaSignOutAlt />
           <span>Logout</span>
