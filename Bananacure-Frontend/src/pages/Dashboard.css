@@ -105,10 +105,10 @@
   border-color: rgba(187, 247, 208, 0.8);
 }
 
-/* 4-Column KPI Cards */
+/* 3-Column KPI Cards (Updated from 4 columns) */
 .kpi-row {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 14px;
 }
 
@@ -143,12 +143,12 @@
   font-weight: 600;
 }
 
-/* REFACTORED COMPACT WORKSPACE SECTION (1.5x Smaller Height: 280px) */
+/* REFACTORED COMPACT WORKSPACE SECTION */
 .workspace-row {
   display: grid;
   grid-template-columns: 1.8fr 1fr;
   gap: 16px;
-  height: 290px; /* 👈 REDUCED FROM 460px TO 290px */
+  height: 290px;
 }
 
 .map-card-panel {
@@ -266,7 +266,6 @@
   font-size: 0.8rem;
   font-weight: 700;
   color: #1e2a1c;
-
 }
 
 .progress-card .progress-value {

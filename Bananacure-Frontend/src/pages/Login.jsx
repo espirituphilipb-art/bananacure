@@ -46,12 +46,17 @@ function Login() {
         {/* Left Visual Banner */}
         <div className="login-banner">
           <div className="banner-content">
-            <span className="badge">AI Plant Care Platform</span>
-            <h2>Protect Your Crops with Precision</h2>
-            <p>
-              Early detection and intelligent diagnostics for healthier banana harvests.
-            </p>
+            <h2>Bananacure Login</h2>
+            <p>Sign in to monitor your banana crops and field operations.</p>
           </div>
+
+          {/* Large Transparent-Style Emoji at Bottom */}
+          <div className="banner-logo-container">
+            <span className="banner-banana-emoji" role="img" aria-label="Banana">
+              🍌
+            </span>
+          </div>
+
           <div className="banner-glow-1"></div>
           <div className="banner-glow-2"></div>
         </div>
@@ -59,7 +64,7 @@ function Login() {
         {/* Right Form Container */}
         <div className="login-card">
           <div className="brand-header">
-            <div className="brand-icon">🍌</div>
+            <div className="brand-icon" aria-hidden="true">🍌</div>
             <span className="brand-title">Bananacure</span>
           </div>
 

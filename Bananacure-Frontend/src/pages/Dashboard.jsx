@@ -9,7 +9,6 @@ import {
   FaMapMarkerAlt,
   FaBatteryThreeQuarters,
   FaSprayCan,
-  FaFlask,
   FaWind,
   FaThermometerHalf,
   FaCheckCircle,
@@ -26,7 +25,6 @@ const DRONE_DATA = {
     battery: 68,
     batterySubtitle: "Normal Operation",
     spraysToday: 24,
-    tankCapacity: 55,
     altitude: "25 m",
     speed: "12 km/h",
     gpsLock: "True (14 Satellites)",
@@ -40,7 +38,6 @@ const DRONE_DATA = {
     battery: 92,
     batterySubtitle: "Fully Charged",
     spraysToday: 18,
-    tankCapacity: 80,
     altitude: "0 m",
     speed: "0 km/h",
     gpsLock: "True (16 Satellites)",
@@ -54,7 +51,6 @@ const DRONE_DATA = {
     battery: 34,
     batterySubtitle: "Low Battery",
     spraysToday: 9,
-    tankCapacity: 20,
     altitude: "15 m",
     speed: "8 km/h",
     gpsLock: "True (10 Satellites)",
@@ -108,7 +104,7 @@ function Dashboard() {
           </div>
         </div>
 
-        {/* 4-Column KPI Cards Row */}
+        {/* KPI Cards Row */}
         <section className="kpi-row">
           <StatCard
             title="Current Location"
@@ -128,12 +124,6 @@ function Dashboard() {
             subtitle="Completed Missions"
             icon={<FaSprayCan />}
           />
-          <StatCard
-            title="Tank Capacity"
-            value={`${currentDrone.tankCapacity}%`}
-            subtitle="Chemical Remaining"
-            icon={<FaFlask />}
-          />
         </section>
 
         {/* Refactored Compact Workspace Section */}
@@ -144,7 +134,6 @@ function Dashboard() {
 
           <div className="telemetry-panel-stack">
             <ProgressCard title="Battery Usage" value={currentDrone.battery} />
-            <ProgressCard title="Tank Capacity" value={currentDrone.tankCapacity} />
             <DroneStatus drone={currentDrone} />
           </div>
         </section>

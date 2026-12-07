@@ -1,6 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-* {
+*, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -41,7 +41,7 @@ body {
   padding: 48px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: space-between;
   position: relative;
   overflow: hidden;
   color: #ffffff;
@@ -50,32 +50,60 @@ body {
 .banner-content {
   position: relative;
   z-index: 2;
-}
-
-.badge {
-  display: inline-block;
-  padding: 6px 14px;
-  background: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(8px);
-  border-radius: 20px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  margin-bottom: 16px;
+  background: rgba(15, 23, 42, 0.35);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
 }
 
 .banner-content h2 {
   font-size: 2.2rem;
-  font-weight: 700;
-  line-height: 1.25;
-  margin-bottom: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+  background: linear-gradient(90deg, #ffffff 0%, #fef08a 60%, #a7f3d0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
 }
 
 .banner-content p {
   font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
   line-height: 1.5;
+  color: #f8fafc;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* Centered & 2x Larger Banana Emoji */
+.banner-logo-container {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.banner-banana-emoji {
+  font-size: 18.4rem; /* 👈 Doubled size */
+  line-height: 1;
+  background: none;
+  border: none;
+  padding: 0;
+  user-select: none;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.32));
+  transition: transform 0.3s ease;
+}
+
+.banner-banana-emoji:hover {
+  transform: translateY(-8px) scale(1.04);
 }
 
 .banner-glow-1,
@@ -186,30 +214,37 @@ body {
   position: relative;
   display: flex;
   align-items: center;
+  width: 100%;
 }
 
 .input-icon {
   position: absolute;
-  left: 14px;
+  left: 16px;
   color: #94a3b8;
   pointer-events: none;
   transition: color 0.2s ease;
+  z-index: 5;
 }
 
 .input-wrapper input {
-  width: 100%;
-  padding: 12px 42px;
-  font-size: 0.95rem;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 12px;
-  outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  color: #0f172a;
+  width: 100% !important;
+  height: 48px !important;
+  padding-left: 48px !important;
+  padding-right: 48px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  font-size: 0.95rem !important;
+  border: 1.5px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  outline: none !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+  color: #0f172a !important;
+  background-color: #ffffff !important;
 }
 
 .input-wrapper input:focus {
-  border-color: #10b981;
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
+  border-color: #10b981 !important;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12) !important;
 }
 
 .input-wrapper input:focus ~ .input-icon {
@@ -219,15 +254,19 @@ body {
 .toggle-password {
   position: absolute;
   right: 14px;
-  background: none;
-  border: none;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent !important;
+  border: none !important;
   color: #94a3b8;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0;
+  padding: 6px !important;
+  border-radius: 6px;
   transition: color 0.2s ease;
+  z-index: 5;
 }
 
 .toggle-password:hover {
@@ -237,7 +276,8 @@ body {
 /* Button & Animations */
 .submit-btn {
   width: 100%;
-  padding: 14px;
+  height: 48px;
+  padding: 0 14px;
   border: none;
   border-radius: 12px;
   background: linear-gradient(135deg, #059669 0%, #10b981 100%);
@@ -247,6 +287,9 @@ body {
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
   margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .submit-btn:hover:not(:disabled) {
@@ -257,6 +300,7 @@ body {
 .submit-btn:active:not(:disabled) {
   transform: translateY(0);
 }
+
 .submit-btn:disabled {
   opacity: 0.7;
   cursor: not-allowed;
